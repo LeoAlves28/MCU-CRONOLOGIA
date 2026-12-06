@@ -186,6 +186,11 @@ html[data-theme="light"] .check-control .check:checked + .check-mark{
   margin-left:auto;
   width:auto;
 }
+@media(max-width:600px){
+  .auth-card button.auth-link{
+    margin:0 auto;
+  }
+}
 #authCard[hidden],.profile-menu[hidden],.profile-dropdown[hidden]{display:none}
 .profile-menu{
   position:fixed;

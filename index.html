@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="dark" data-doomsday-release="2026-12-18T00:00:00-03:00" data-doomsday-theme-end="2027-03-18T00:00:00-03:00">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCU — Cronologia</title>
-  <script>document.documentElement.dataset.theme=localStorage.getItem("mcu-theme")==="light"?"light":"dark";</script>
+  <script>
+    const root=document.documentElement;
+    root.dataset.theme=localStorage.getItem("mcu-theme")==="light"?"light":"dark";
+    const release=new Date(root.dataset.doomsdayRelease).getTime();
+    const themeEnd=new Date(root.dataset.doomsdayThemeEnd).getTime();
+    const now=Date.now();
+    if(now>=release-7*86400000&&now<themeEnd)root.dataset.eventTheme="doomsday";
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -118,12 +125,12 @@
         </div>
       </section>
       <div class="filters">
-        <button class="filter active" data-filter="all">Todos</button>
-        <button class="filter" data-filter="filme"> Filmes</button>
-        <button class="filter" data-filter="serie"> Séries</button>
-        <button class="filter" data-filter="curta"> Curtas / Especiais</button>
-        <button class="filter" data-filter="animacao"> Animações</button>
-        <button class="filter" data-filter="doomsday"> Doomsday</button>
+        <button class="filter active" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="filter" data-filter="filme" aria-pressed="false"> Filmes</button>
+        <button class="filter" data-filter="serie" aria-pressed="false"> Séries</button>
+        <button class="filter" data-filter="curta" aria-pressed="false"> Curtas / Especiais</button>
+        <button class="filter" data-filter="animacao" aria-pressed="false"> Animações</button>
+        <button class="filter" data-filter="doomsday" aria-pressed="false"> Doomsday</button>
       </div>
       <input id="search" type="search" placeholder=" Procurar filme, série ou curta...">
     </section>

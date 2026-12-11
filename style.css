@@ -250,6 +250,157 @@ html[data-theme="light"] .profile-menu-toggle:hover,
 html[data-theme="light"] .profile-menu-toggle[aria-expanded="true"]{border-color:#e62429}
 @media(max-width:600px){.profile-menu{top:12px;left:14px}}
 
+html[data-event-theme="doomsday"] body{
+  background:
+    radial-gradient(ellipse at 76% 8%,rgba(116,190,103,.18),transparent 34%),
+    radial-gradient(ellipse 110% 1000px at 50% 0%,#14231a 0%,#0d1410 43%,#080b09 100%) fixed;
+  color:#e7eee8;
+}
+html[data-event-theme="doomsday"] .brand,
+html[data-event-theme="doomsday"] .filter.active{
+  background:linear-gradient(135deg,#44744a,#183b26);
+  border-color:#79bd78;
+}
+html[data-event-theme="doomsday"] .hero h1,
+html[data-event-theme="doomsday"] .progress-top div:last-child{
+  color:#c7e9c6;
+}
+html[data-event-theme="doomsday"] .hero h1{
+  text-shadow:0 0 28px rgba(126,199,124,.22);
+}
+html[data-event-theme="doomsday"] .auth-card,
+html[data-event-theme="doomsday"] .progress-card,
+html[data-event-theme="doomsday"] .item,
+html[data-event-theme="doomsday"] .poster-dialog,
+html[data-event-theme="doomsday"] .profile-dropdown{
+  border-color:#293e30;
+  background:#101713;
+  color:#e7eee8;
+  box-shadow:0 8px 26px rgba(0,0,0,.22),0 0 18px rgba(63,125,75,.05);
+}
+html[data-event-theme="doomsday"] .auth-card{
+  background:linear-gradient(135deg,#17231a,#101511);
+}
+html[data-event-theme="doomsday"] .controls input,
+html[data-event-theme="doomsday"] .auth-card input,
+html[data-event-theme="doomsday"] .actions button,
+html[data-event-theme="doomsday"] .filter,
+html[data-event-theme="doomsday"] .theme-toggle,
+html[data-event-theme="doomsday"] .profile-menu-toggle,
+html[data-event-theme="doomsday"] .profile-dropdown button,
+html[data-event-theme="doomsday"] .poster-button{
+  border-color:#314a38;
+  background:#172019;
+  color:#e7eee8;
+}
+html[data-event-theme="doomsday"] .auth-card label,
+html[data-event-theme="doomsday"] .account-controls span,
+html[data-event-theme="doomsday"] .profile-email{
+  color:#c2d1c4;
+}
+html[data-event-theme="doomsday"] .check-mark{
+  border-color:#47604c;
+  background:#172019;
+}
+html[data-event-theme="doomsday"] .actions button:hover,
+html[data-event-theme="doomsday"] .filter:hover,
+html[data-event-theme="doomsday"] .theme-toggle:hover,
+html[data-event-theme="doomsday"] .profile-menu-toggle:hover,
+html[data-event-theme="doomsday"] .profile-menu-toggle[aria-expanded="true"],
+html[data-event-theme="doomsday"] .profile-dropdown button:hover,
+html[data-event-theme="doomsday"] .poster-button:hover{
+  border-color:#79bd78;
+}
+html[data-event-theme="doomsday"] .controls input:focus{
+  border-color:#79bd78;
+}
+html[data-event-theme="doomsday"] .auth-card button{
+  border-color:#456d4c;
+  background:#172019;
+  color:#e7eee8;
+}
+html[data-event-theme="doomsday"] .auth-card button:hover:not(:disabled){
+  border-color:#79bd78;
+}
+html[data-event-theme="doomsday"] .auth-card button.auth-primary{
+  border-color:#79bd78;
+  background:linear-gradient(135deg,#397347,#1a4a2b);
+  color:#f4fff2;
+}
+html[data-event-theme="doomsday"] .auth-card button.auth-primary:hover:not(:disabled){
+  background:linear-gradient(135deg,#4c9155,#28633a);
+}
+html[data-event-theme="doomsday"] .filter.active{
+  color:#f4fff2;
+  box-shadow:0 0 18px rgba(108,192,112,.2);
+}
+html[data-event-theme="doomsday"] .phase{
+  border-color:#73b878;
+  text-shadow:0 0 16px rgba(117,190,120,.16);
+}
+html[data-event-theme="doomsday"] .check-control:hover .check-mark{
+  border-color:#79bd78;
+}
+html[data-event-theme="doomsday"] .check-control .check:checked + .check-mark{
+  border-color:#4b9b5b;
+  background:#347b46;
+  box-shadow:0 0 0 3px rgba(100,185,112,.15),0 0 14px rgba(100,185,112,.2);
+}
+html[data-event-theme="doomsday"] .bar{
+  background:#202d23;
+}
+html[data-event-theme="doomsday"] .bar div{
+  background:linear-gradient(90deg,#397347,#8fc879);
+  box-shadow:0 0 12px rgba(118,194,119,.4);
+}
+html[data-event-theme="doomsday"] .doomsday-countdown{
+  border-color:#456d4c;
+  background:radial-gradient(ellipse at 10% 0%,rgba(71,125,73,.34),transparent 65%),linear-gradient(115deg,#19251b,#0d120f 72%);
+  box-shadow:0 0 28px rgba(79,142,83,.1);
+}
+html[data-event-theme="doomsday"] .doomsday-countdown-label,
+html[data-event-theme="doomsday"] .disney-countdown-label{
+  color:#b9dfa9;
+}
+html[data-event-theme="doomsday"] .doomsday-unit{
+  border-color:#456d4c;
+  background:rgba(7,12,9,.76);
+}
+html[data-event-theme="doomsday"] .doomsday-unit strong,
+html[data-event-theme="doomsday"] .intro-countdown-units strong{
+  color:#c3e9a5;
+  text-shadow:0 0 14px rgba(141,214,124,.3);
+}
+html[data-event-theme="doomsday"] .disney-countdown-link,
+html[data-event-theme="doomsday"] .watch-button{
+  border-color:#5b8c5e;
+  background:rgba(48,103,57,.22);
+  color:#c6e8bf;
+}
+html[data-event-theme="doomsday"] .disney-countdown-link:hover,
+html[data-event-theme="doomsday"] .watch-button:hover:not(:disabled){
+  border-color:#91d286;
+  background:rgba(64,130,70,.4);
+  color:#f4fff2;
+}
+html[data-event-theme="doomsday"] .back-to-top{
+  border-color:#79bd78;
+  background:#347b46;
+}
+html[data-event-theme="doomsday"] .poster-art{
+  background:radial-gradient(ellipse at 50% 20%,#284b32,#0c120e 72%);
+}
+html[data-event-theme="doomsday"] :focus-visible{
+  outline-color:#a6e69b;
+}
+html[data-event-theme="doomsday"] .doomsday-unit span,
+html[data-event-theme="doomsday"] .hero p,
+html[data-event-theme="doomsday"] .auth-status,
+html[data-event-theme="doomsday"] .auth-help,
+html[data-event-theme="doomsday"] .meta{
+  color:#aab8ac;
+}
+
 .intro-screen{
   position:fixed;
   inset:0;
@@ -411,4 +562,43 @@ body.intro-active{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .intro-screen,.intro-content,.intro-enter,.intro-enter span{transition:none}
   .intro-orbit,.intro-content{animation:none}
+}
+html[data-event-theme="doomsday"] .intro-screen{
+  background:
+    radial-gradient(circle at 50% 46%,rgba(111,184,103,.2) 0,rgba(71,128,76,.08) 22%,transparent 46%),
+    radial-gradient(ellipse at 50% 100%,#14251a 0,#0d1510 44%,#070a08 82%);
+}
+html[data-event-theme="doomsday"] .intro-grid{
+  background-image:
+    linear-gradient(rgba(177,219,168,.1) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(177,219,168,.1) 1px,transparent 1px);
+}
+html[data-event-theme="doomsday"] .intro-orbit{
+  border-color:rgba(167,220,157,.3);
+  box-shadow:0 0 42px rgba(100,185,112,.16),inset 0 0 42px rgba(100,185,112,.1);
+}
+html[data-event-theme="doomsday"] .intro-orbit::before,
+html[data-event-theme="doomsday"] .intro-orbit::after{
+  border-color:rgba(104,180,111,.3);
+}
+html[data-event-theme="doomsday"] .intro-brand{
+  background:linear-gradient(135deg,#47764c,#173823);
+  box-shadow:0 8px 28px rgba(100,185,112,.24);
+}
+html[data-event-theme="doomsday"] .intro-universe{
+  color:#b9dfa9;
+}
+html[data-event-theme="doomsday"] .intro-enter{
+  border-color:#79bd78;
+  background:linear-gradient(135deg,#397347,#1a4a2b);
+  box-shadow:0 12px 34px rgba(72,145,78,.24);
+}
+html[data-event-theme="doomsday"] .intro-enter:hover{
+  background:linear-gradient(135deg,#4c9155,#28633a);
+  box-shadow:0 16px 40px rgba(92,174,94,.32);
+}
+html[data-event-theme="doomsday"] .intro-progress,
+html[data-event-theme="doomsday"] .intro-countdown{
+  border-color:rgba(120,174,123,.34);
+  background:rgba(8,15,10,.72);
 }

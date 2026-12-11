@@ -553,7 +553,8 @@ if(!guestStored&& !hasStableLocal){
  });
 }
 saved=normalizeCompleted(saved);
-let filter="all", hideCompleted=false;
+const activeFilters=new Set();
+let hideCompleted=false;
 const $=s=>document.querySelector(s);
 const introScreen=$("#introScreen");
 const enterChronology=$("#enterChronology");
@@ -574,7 +575,8 @@ enterChronology.addEventListener("click",closeIntro);
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape"&&!introScreen.hidden)closeIntro();
 });
-const doomsdayReleaseDate=new Date("2026-12-18T00:00:00-03:00");
+const doomsdayReleaseDate=new Date(document.documentElement.dataset.doomsdayRelease);
+const doomsdayThemeEndDate=new Date(document.documentElement.dataset.doomsdayThemeEnd);
 function updateDoomsdayCountdown(){
  const remaining=Math.max(0,doomsdayReleaseDate.getTime()-Date.now());
  const totalSeconds=Math.floor(remaining/1000);
@@ -658,8 +660,19 @@ const setTheme=theme=>{
  themeToggle.title=label;
  localStorage.setItem("mcu-theme",selectedTheme);
 };
+const updateDoomsdayTheme=()=>{
+ const root=document.documentElement;
+ const starts=doomsdayReleaseDate.getTime()-7*86400000;
+ const themeEnd=doomsdayThemeEndDate.getTime();
+ const now=Date.now();
+ if(now>=starts&&now<themeEnd)root.dataset.eventTheme="doomsday";
+ else delete root.dataset.eventTheme;
+ const nextBoundary=now<starts?starts:now<themeEnd?themeEnd:null;
+ if(nextBoundary!==null)window.setTimeout(updateDoomsdayTheme,nextBoundary-now+10);
+};
 setTheme(document.documentElement.dataset.theme);
-themeToggle.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light"));
+updateDoomsdayTheme();
+themeToggle.addEventListener("click",()=>setTheme(localStorage.getItem("mcu-theme")==="light"?"dark":"light"));
 const backToTop=$("#backToTop");
 const updateBackToTop=()=>{backToTop.hidden=window.scrollY<300};
 window.addEventListener("scroll",updateBackToTop,{passive:true});
@@ -901,8 +914,12 @@ function render(){
  items.forEach(it=>{
    const id=itemId(it), done=!!saved[id];
    const [type,title,meta,phase]=it;
-   if(filter==="doomsday"&&!doomsdayTitles.has(title))return;
-   if(filter!=="all"&&filter!=="doomsday"&&!(filter==="animacao"?meta.includes("Animação"):type===filter))return;
+   if(activeFilters.has("doomsday")&&!doomsdayTitles.has(title))return;
+   if(activeFilters.size&&!activeFilters.has("doomsday")){
+    const matchesType=activeFilters.has(type);
+    const matchesAnimation=activeFilters.has("animacao")&&meta.includes("Animação");
+    if(!matchesType&&!matchesAnimation)return;
+   }
    if(hideCompleted&&done)return;
    if(q && !title.toLowerCase().includes(q))return;
    if(phase!==currentPhase){currentPhase=phase;const h=document.createElement("div");h.className="phase";h.textContent=phase;list.appendChild(h)}
@@ -930,7 +947,28 @@ function update(doRender=true){
  }
  if(doRender)render();
 }
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
+const filterButtons=[...document.querySelectorAll(".filter")];
+const updateFilterButtons=()=>{
+ filterButtons.forEach(button=>{
+  const active=button.dataset.filter==="all"?activeFilters.size===0:activeFilters.has(button.dataset.filter);
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-pressed",String(active));
+ });
+};
+filterButtons.forEach(button=>button.addEventListener("click",()=>{
+ const selected=button.dataset.filter;
+ if(selected==="all")activeFilters.clear();
+ else if(selected==="doomsday"){
+  if(activeFilters.has(selected))activeFilters.clear();
+  else{activeFilters.clear();activeFilters.add(selected)}
+ }else{
+  activeFilters.delete("doomsday");
+  if(activeFilters.has(selected))activeFilters.delete(selected);
+  else activeFilters.add(selected);
+ }
+ updateFilterButtons();
+ render();
+}));
 $("#search").addEventListener("input",render);
 $("#toggleCompleted").addEventListener("click",()=>{hideCompleted=!hideCompleted;$("#toggleCompleted").textContent=hideCompleted?"Mostrar concluídos":"Ocultar concluídos";render()});
 $("#reset").addEventListener("click",async()=>{

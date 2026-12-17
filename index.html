@@ -35,7 +35,7 @@
           <strong id="introProgressText">0/0 · 0%</strong>
         </div>
         <div class="intro-countdown" aria-label="Contagem regressiva para Avengers: Doomsday">
-          <span>ESTREIA DE DOOMSDAY EM</span>
+          <span id="introCountdownLabel">ESTREIA DE DOOMSDAY EM</span>
           <div class="intro-countdown-units" aria-hidden="true">
             <div><strong id="introDays">00</strong><small>dias</small></div>
             <div><strong id="introHours">00</strong><small>horas</small></div>
@@ -85,7 +85,16 @@
         </label>
         <label>
           Senha
-          <input id="authPassword" type="password" placeholder="Pelo menos 6 caracteres" autocomplete="current-password" minlength="6" required>
+          <span class="password-field">
+            <input id="authPassword" type="password" placeholder="Pelo menos 6 caracteres" autocomplete="current-password" minlength="6" required>
+            <button id="togglePassword" class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
+              <svg class="password-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"/>
+                <circle cx="12" cy="12" r="2.5"/>
+                <path class="password-eye-slash" d="M4 20 20 4"/>
+              </svg>
+            </button>
+          </span>
         </label>
         <div class="auth-actions">
           <button class="auth-primary" type="submit">Entrar</button>

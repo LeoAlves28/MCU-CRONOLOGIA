@@ -579,6 +579,20 @@ const doomsdayReleaseDate=new Date(document.documentElement.dataset.doomsdayRele
 const doomsdayThemeEndDate=new Date(document.documentElement.dataset.doomsdayThemeEnd);
 function updateDoomsdayCountdown(){
  const remaining=Math.max(0,doomsdayReleaseDate.getTime()-Date.now());
+ if(remaining===0){
+  const countdown=$("#doomsdayCountdown");
+  if(countdown.dataset.premiered==="true")return;
+  countdown.dataset.premiered="true";
+  const countdownCard=countdown.closest(".doomsday-countdown");
+  countdownCard.classList.add("is-premiering");
+    countdownCard.querySelector(".doomsday-countdown-heading .disney-countdown-label").hidden=true;
+   countdownCard.querySelector(".doomsday-countdown-heading h2").textContent="Avengers: Doomsday — Já nos cinemas";
+   countdown.hidden=true;
+   countdown.setAttribute("aria-label","Avengers: Doomsday já está nos cinemas");
+   $("#introCountdownLabel").textContent="AVENGERS: DOOMSDAY — JÁ NOS CINEMAS";
+   $(".intro-countdown-units").hidden=true;
+  return;
+ }
  const totalSeconds=Math.floor(remaining/1000);
  const days=Math.floor(totalSeconds/86400);
  const hours=Math.floor((totalSeconds%86400)/3600);
@@ -592,9 +606,6 @@ function updateDoomsdayCountdown(){
  $("#introHours").textContent=String(hours).padStart(2,"0");
  $("#introMinutes").textContent=String(minutes).padStart(2,"0");
  $("#introSeconds").textContent=String(seconds).padStart(2,"0");
- if(remaining===0){
-  $("#doomsdayCountdown").setAttribute("aria-label","Avengers: Doomsday já estreou");
- }
 }
 updateDoomsdayCountdown();
 setInterval(updateDoomsdayCountdown,1000);
@@ -805,6 +816,16 @@ function initializeFirebase(){
    console.error("Falha ao inicializar Firebase Analytics:",error);
   }
  }
+
+ const togglePassword=$("#togglePassword");
+ const passwordInput=$("#authPassword");
+ togglePassword.addEventListener("click",()=>{
+  const showPassword=passwordInput.type==="password";
+  passwordInput.type=showPassword?"text":"password";
+  togglePassword.setAttribute("aria-pressed",String(showPassword));
+  togglePassword.setAttribute("aria-label",showPassword?"Ocultar senha":"Mostrar senha");
+  passwordInput.focus();
+ });
 
  form.addEventListener("submit",async event=>{
   event.preventDefault();
